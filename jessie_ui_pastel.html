@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Jessie</title><style>
+:root{--a:#ff6fb5}
+*{box-sizing:border-box;margin:0}
+body{height:100vh;background:radial-gradient(circle at 50% 40%,#24102e,#08040f 70%);color:#ffe9f5;font:15px -apple-system,sans-serif;display:grid;grid-template:56px 1fr 62px/260px 1fr 320px;gap:12px;padding:12px;overflow:hidden}
+header,footer{grid-column:1/4;display:flex;align-items:center;gap:12px}
+header{justify-content:space-between}h1{letter-spacing:10px;font-weight:300;color:var(--a);text-shadow:0 0 18px var(--a)}
+.card{border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:18px;background:#ffffff08;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:0}
+h3{font-size:11px;letter-spacing:3px;color:var(--a)}
+.bar{height:7px;border-radius:7px;background:#ffffff14}.bar i{display:block;height:100%;border-radius:7px;background:var(--a);transition:width .8s}
+#drop{border:1px dashed var(--a);border-radius:14px;padding:18px;text-align:center;opacity:.8}
+main{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:0}
+svg{height:100%;max-height:calc(100% - 24px);width:100%;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--a) 55%,transparent))}
+#state{letter-spacing:5px;color:var(--a);font-size:12px}
+#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.m{padding:8px 12px;border-radius:14px;background:#ffffff12;max-width:90%}.me{align-self:flex-end;background:color-mix(in srgb,var(--a) 30%,transparent)}
+input,button{font:inherit;color:inherit;border:1px solid color-mix(in srgb,var(--a) 50%,transparent);background:#ffffff0a;border-radius:30px;padding:9px 16px}
+button{cursor:pointer}footer{justify-content:center}#panel{display:none;position:fixed;inset:20% 30%;background:#170a20;z-index:2}#panel.on{display:flex}
+input[type=color]{padding:2px;width:44px;height:36px}
+</style><style>
+:root{--a:#e85d9e}
+body{background:linear-gradient(135deg,#fff0f6,#eee6ff 55%,#e3f6ff)!important;color:#4a2a45}
+.card{background:#ffffffcc!important;box-shadow:0 8px 24px #c86ea022;border:0!important;border-radius:28px!important}
+input,button,.m{background:#fff!important}.me{background:#ffd3e6!important}
+#panel{background:#fff!important}
+svg{filter:drop-shadow(0 10px 18px #a0508044)!important}
+</style></head><body>
+<header><h1>JESSIE</h1><div id="clock"></div></header>
+<aside class="card">
+ <h3>SYSTEM (DEMO)</h3><div>CPU<div class="bar"><i></i></div></div><div>MEMORY<div class="bar"><i></i></div></div><div>BATTERY<div class="bar"><i></i></div></div>
+ <h3>TASKS</h3><div id="task">Nothing running. Ask me to do something.</div>
+ <h3>FILES</h3><div id="drop">Files: coming soon ♡</div>
+</aside>
+<main>
+<svg viewBox="0 0 400 460">
+ <circle id="halo" cx="200" cy="210" r="188" fill="none" stroke="var(--a)" stroke-width="1.5" stroke-dasharray="2 10"/>
+ <path d="M200 45C95 45 70 140 74 235C77 320 45 365 58 405C100 430 135 385 130 330L270 330C265 385 300 430 342 405C355 365 323 320 326 235C330 140 305 45 200 45Z" fill="#7a4632" stroke="var(--a)"/>
+ <circle cx="100" cy="88" r="46" fill="#7a4632"/><circle cx="300" cy="88" r="46" fill="#7a4632"/><path d="M75 112l45 8M325 112l-45 8" stroke="var(--a)" stroke-width="10" stroke-linecap="round"/>
+ <path d="M172 315V365Q120 375 95 440H305Q280 375 228 365V315Z" fill="#f5c9c2"/>
+ <path d="M95 440Q112 390 170 376Q200 410 230 376Q288 390 305 440Z" fill="#ffb3d1" stroke="var(--a)" stroke-width="2"/>
+ <path d="M112 200C112 110 150 90 200 90S288 110 288 200C288 280 235 340 200 340S112 280 112 200Z" fill="#ffd9cf"/>
+ <path d="M108 215C100 105 150 68 212 70C275 72 305 125 292 215C275 170 262 140 250 122C220 165 165 185 108 215Z" fill="#8d5238" stroke="var(--a)" stroke-width=".8"/>
+ <g stroke="#7a4632" stroke-width="3.5" fill="none" stroke-linecap="round"><path id="browL" d="M135 188Q156 178 178 187"/><path id="browR" d="M222 187Q244 178 265 188"/></g>
+ <g class="eye"><ellipse cx="157" cy="220" rx="21" ry="15" fill="#fff"/><circle class="iris" cx="157" cy="221" r="11" fill="var(--a)"/><circle class="iris" cx="157" cy="221" r="5" fill="#1b0824"/><circle cx="162" cy="216" r="3.5" fill="#fff"/><path d="M134 218Q156 196 179 214M134 218l-9-7M141 209l-6-9" stroke="#2b0f38" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+ <g class="eye"><ellipse cx="243" cy="220" rx="21" ry="15" fill="#fff"/><circle class="iris" cx="243" cy="221" r="11" fill="var(--a)"/><circle class="iris" cx="243" cy="221" r="5" fill="#1b0824"/><circle cx="248" cy="216" r="3.5" fill="#fff"/><path d="M266 218Q244 196 221 214M266 218l9-7M259 209l6-9" stroke="#2b0f38" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+ <path d="M199 240Q193 258 203 260" stroke="#d99a94" stroke-width="2.5" fill="none"/>
+ <ellipse cx="140" cy="258" rx="17" ry="8" fill="#ff8fab" opacity=".45"/><ellipse cx="260" cy="258" rx="17" ry="8" fill="#ff8fab" opacity=".45"/>
+ <path id="mouth" fill="#8c1f4f" stroke="#e0487f" stroke-width="5" stroke-linejoin="round"/>
+ <circle cx="108" cy="262" r="7" fill="var(--a)"/><circle cx="292" cy="262" r="7" fill="var(--a)"/>
+ <g id="dots" fill="var(--a)" style="display:none"><circle cx="330" cy="110" r="7"/><circle cx="352" cy="82" r="10"/><circle cx="376" cy="48" r="14"/></g>
+</svg><div id="state">OFFLINE</div>
+</main>
+<aside class="card"><h3>CHAT</h3><div id="log"><div class="m">Hi Shivam! Talk or type to me ♡</div></div><form id="f" style="display:flex;gap:8px"><input id="t" placeholder="Type to Jessie..." style="flex:1;min-width:0"><button>➤</button></form></aside>
+<footer><button id="talk" type="button">🎙 Hold to talk (Space)</button><button data-p="MEMORY">🧠 Memory</button><button data-p="AUDIO">🎧 Audio</button><button data-p="CAMERA">📷 Camera</button><button data-p="PLUGINS">🧩 Plugins</button><button data-p="PHONE">📱 Phone</button><input type="color" id="col" value="#e85d9e" title="Change theme colour"></footer>
+<div id="panel" class="card"><h3 id="ph"></h3><p>This button is only the design for now. We will connect it to Python in a later step.</p><button onclick="panel.classList.remove('on')">Close</button></div>
+<script>
+const $ = s => document.querySelector(s), eyes = [...document.querySelectorAll('.eye')];
+let level = 0, open = 0, shown = 0, thinking = false;
+eyes.forEach(e => { e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'; });
+
+function add(who, text) {
+  const d = document.createElement('div');
+  d.className = 'm ' + (who === 'you' ? 'me' : '');
+  d.textContent = text;
+  $('#log').append(d);
+  $('#log').scrollTop = 1e9;
+}
+
+// read the notice board 20 times a second
+async function readBoard() {
+  try {
+    const board = await (await fetch('/state')).json();
+    level = board.level;
+    if (board.chat.length < shown) shown = 0;
+    board.chat.slice(shown).forEach(m => add(m.who, m.text));
+    shown = board.chat.length;
+    thinking = board.thinking && level <= 0.02;
+    $('#state').textContent = level > 0.02 ? 'SPEAKING' : thinking ? 'THINKING' : 'LISTENING';
+  } catch {
+    level = 0;
+    thinking = false;
+    $('#state').textContent = 'OFFLINE';
+  }
+  setTimeout(readBoard, 50);
+}
+
+// send what you type to Jessie
+$('#f').onsubmit = async e => {
+  e.preventDefault();
+  const text = $('#t').value.trim();
+  if (!text) return;
+  try {
+    const r = await fetch('/type', { method: 'POST', headers: { 'X-Jessie': 'yes' }, body: text });
+    if (r.ok) $('#t').value = '';
+  } catch {}
+};
+
+// hold the button or the Space key to talk over music
+let holding = null;
+const sendTalk = v => fetch('/talk', { method: 'POST', headers: { 'X-Jessie': 'yes' }, body: v }).catch(() => {});
+function startTalk() {
+  if (holding) return;
+  sendTalk('on');
+  holding = setInterval(() => sendTalk('on'), 300);
+  $('#talk').textContent = '🔴 Listening to you...';
+}
+function stopTalk() {
+  if (!holding) return;
+  clearInterval(holding);
+  holding = null;
+  sendTalk('off');
+  $('#talk').textContent = '🎙 Hold to talk (Space)';
+}
+$('#talk').onpointerdown = startTalk;
+addEventListener('pointerup', stopTalk);
+addEventListener('blur', stopTalk);
+addEventListener('keydown', e => {
+  if (e.code === 'Space' && document.activeElement !== $('#t')) { e.preventDefault(); startTalk(); }
+});
+addEventListener('keyup', e => { if (e.code === 'Space') stopTalk(); });
+
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+  $('#ph').textContent = b.dataset.p;
+  $('#panel').classList.add('on');
+});
+$('#col').oninput = e => document.documentElement.style.setProperty('--a', e.target.value);
+const drop = $('#drop');
+drop.ondragover = e => e.preventDefault();
+drop.ondrop = e => { e.preventDefault(); };
+setInterval(() => {
+  $('#clock').textContent = new Date().toLocaleTimeString();
+  document.querySelectorAll('.bar i').forEach(i => i.style.width = 30 + Math.random() * 50 + '%');
+}, 1000);
+
+// draw her face
+function draw(t) {
+  open += (Math.min(1, level * 1.6) - open) * 0.4;
+  $('#mouth').setAttribute('d',
+    `M175 289Q200 ${283 - open * 3} 225 289Q200 ${297 + open * 38} 175 289Z`);
+  eyes.forEach(e => e.style.transform = `scaleY(${t % 4200 < 130 ? 0.1 : 1})`);
+  $('#halo').setAttribute('transform', `rotate(${t / 120} 200 210)`);
+  expression(t);
+  requestAnimationFrame(draw);
+}
+
+// her thinking face: eyes look up, one eyebrow lifts, lips to one side, dots appear
+let mood = 0;
+function expression(t) {
+  mood += ((thinking ? 1 : 0) - mood) * 0.12;      // change smoothly
+  document.querySelectorAll('.eye circle').forEach(c =>
+    c.style.transform = `translate(${mood * 7}px, ${mood * -7}px)`);
+  $('#browL').style.transform = `translateY(${mood * 2}px)`;
+  $('#browR').style.transform = `translateY(${mood * -10}px)`;
+  $('#mouth').style.transform = `translateX(${mood * 9}px)`;
+  $('#dots').style.display = thinking ? '' : 'none';
+  [...$('#dots').children].forEach((d, i) =>
+    d.style.opacity = 0.3 + 0.7 * Math.abs(Math.sin(t / 350 - i * 0.7)));
+}
+requestAnimationFrame(draw);
+readBoard();
+</script></body></html>
