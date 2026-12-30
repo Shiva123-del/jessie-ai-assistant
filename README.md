@@ -1,6 +1,6 @@
 # Jessie: my personal AI voice assistant
 
-Jessie is a voice assistant for macOS with her own animated face. She is written in Python and uses Google's Gemini Live API. I built her step by step with AI help.
+Jessie is a voice assistant for macOS with her own animated face. She is written in Python and uses Google's Gemini Live API. I built her step by step.
 
 ## Features
 - Voice conversation in English and Hindi, plus typing
